@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaibemaksukalkulaator</title>
+  <script>
+    function arvutus(){
+      // Read and convert inputs to numbers
+      const hindEl = document.getElementById("hind");
+      const maksEl = document.getElementById("maks");
+      const hind = parseFloat(hindEl.value);
+      const kaibemaksuprotsent = parseFloat(maksEl.value) / 100;
+
+      // Basic validation
+      if (!isFinite(hind) || hind < 0) {
+        document.getElementById("maksusuurus").textContent = 'Palun sisesta kehtiv hind (mitte-negatiivne number).';
+        document.getElementById("tootehind").textContent = '';
+        return;
+      }
+
+      if (!isFinite(kaibemaksuprotsent) || kaibemaksuprotsent < 0) {
+        document.getElementById("maksusuurus").textContent = 'Palun vali käibemaksuprotsent.';
+        document.getElementById("tootehind").textContent = '';
+        return;
+      }
+
+      const kaibemaks = hind * kaibemaksuprotsent;
+      const koguhind = hind + kaibemaks;
+
+      document.getElementById("maksusuurus").textContent = `Käibemaks on ${kaibemaks.toFixed(2)} eurot.`;
+      document.getElementById("tootehind").textContent = `Tootehind koos KM-ga: ${koguhind.toFixed(2)} €`;
+    }
+
+  </script>
+</head>
+<body>
+    <label for="hind">hind</label>
+    <input type="number"  id="hind">
+
+  <label for="maks">käibemaksuprotsent</label>
+  <select id="maks">
+    <option value="20">20%</option>
+    <option value="22">22%</option>
+    <option value="24">24%</option>
+    <option value="26">26%</option>
+    <option value="28">28%</option>
+  </select>
+
+  <input type="button" value="Arvuta" onclick="arvutus()">
+
+  <p id="maksusuurus"></p>
+  <p id="tootehind"></p>
+
+  
+    
+</body>
+</html>
